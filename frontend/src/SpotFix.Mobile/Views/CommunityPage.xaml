@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SpotFix.Mobile.Views.CommunityPage"
+             Title="Community">
+  <Grid Padding="20" RowDefinitions="Auto,*,Auto" RowSpacing="16">
+    <Label Text="Community" Style="{StaticResource Title}" />
+    <Border x:Name="MapFrame" Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+      <Label Text="The map isn't available on this phone yet." Padding="16"
+             HorizontalTextAlignment="Center" VerticalOptions="Center" />
+    </Border>
+    <Border Grid.Row="2" Style="{StaticResource Card}">
+      <VerticalStackLayout Spacing="4">
+        <Label Text="No public reports yet" Style="{StaticResource Heading}" />
+        <Label Text="Approved reports from your community will appear here." />
+      </VerticalStackLayout>
+    </Border>
+  </Grid>
+</ContentPage>

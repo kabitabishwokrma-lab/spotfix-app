@@ -1,0 +1,10 @@
+{
+  "sdk": {
+    "version": "11.0.101",
+    "rollForward": "disable",
+    "workloadVersion": "11.0.101.2"
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  }
+}

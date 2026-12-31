@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+  <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+    <Setter Property="BackgroundColor" Value="{StaticResource Background}" />
+  </Style>
+  <Style TargetType="Label">
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="FontFamily" Value="Body" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style x:Key="Title" TargetType="Label">
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="FontFamily" Value="Display" />
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
+  </Style>
+  <Style x:Key="Heading" TargetType="Label">
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="FontFamily" Value="Heading" />
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
+  </Style>
+  <Style x:Key="FieldLabel" TargetType="Label">
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="FontFamily" Value="BodyBold" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style x:Key="Secondary" TargetType="Label">
+    <Setter Property="TextColor" Value="{StaticResource Muted}" />
+    <Setter Property="FontFamily" Value="Body" />
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+  <Style x:Key="Card" TargetType="Border">
+    <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+    <Setter Property="Stroke" Value="{StaticResource Ink}" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+  <Style x:Key="Field" TargetType="Border">
+    <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+    <Setter Property="Stroke" Value="{StaticResource Ink}" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+    <Setter Property="Padding" Value="12,4" />
+  </Style>
+  <Style TargetType="Entry">
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="PlaceholderColor" Value="{StaticResource Muted}" />
+    <Setter Property="BackgroundColor" Value="Transparent" />
+    <Setter Property="FontFamily" Value="Body" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="MinimumHeightRequest" Value="44" />
+  </Style>
+  <Style TargetType="Editor">
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="PlaceholderColor" Value="{StaticResource Muted}" />
+    <Setter Property="BackgroundColor" Value="Transparent" />
+    <Setter Property="FontFamily" Value="Body" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style x:Key="BaseButton" TargetType="Button">
+    <Setter Property="BackgroundColor" Value="{StaticResource PrimaryPale}" />
+    <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Setter Property="BorderColor" Value="{StaticResource Ink}" />
+    <Setter Property="BorderWidth" Value="2" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="FontFamily" Value="BodyBold" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="MinimumHeightRequest" Value="50" />
+    <Setter Property="Padding" Value="14,10" />
+  </Style>
+  <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+  <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+    <Setter Property="BackgroundColor" Value="{StaticResource Action}" />
+    <Setter Property="VisualStateManager.VisualStateGroups">
+      <VisualStateGroupList>
+        <VisualStateGroup x:Name="CommonStates">
+          <VisualState x:Name="Normal" />
+          <VisualState x:Name="Pressed">
+            <VisualState.Setters>
+              <Setter Property="BackgroundColor" Value="{StaticResource ActionPressed}" />
+            </VisualState.Setters>
+          </VisualState>
+          <VisualState x:Name="Disabled">
+            <VisualState.Setters>
+              <Setter Property="Opacity" Value="0.5" />
+            </VisualState.Setters>
+          </VisualState>
+        </VisualStateGroup>
+      </VisualStateGroupList>
+    </Setter>
+  </Style>
+</ResourceDictionary>

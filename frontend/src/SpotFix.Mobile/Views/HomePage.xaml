@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SpotFix.Mobile.Core.ViewModels;assembly=SpotFix.Mobile.Core" x:DataType="vm:HomeViewModel"
+             x:Class="SpotFix.Mobile.Views.HomePage"
+             Title="Home">
+  <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="18">
+      <Image Source="spotfix_wordmark.png" HeightRequest="44" HorizontalOptions="Start" Aspect="AspectFit"
+             SemanticProperties.Description="SpotFix" />
+      <Label Text="See a problem? Report it." Style="{StaticResource Title}" />
+      <Border Style="{StaticResource Card}" BackgroundColor="{StaticResource PrimaryPale}">
+        <VerticalStackLayout Spacing="12">
+          <Label Text="Start a report" Style="{StaticResource Heading}" />
+          <Label Text="Add a photo, a short description and the location. Your draft is saved securely on this phone." />
+          <Button Text="Report an issue" Style="{StaticResource PrimaryButton}" Clicked="OnReportClicked" />
+        </VerticalStackLayout>
+      </Border>
+      <Border Style="{StaticResource Card}">
+        <VerticalStackLayout Spacing="10">
+          <Label Text="Connection" Style="{StaticResource Heading}" />
+          <Label Text="{Binding ConnectionText}" />
+          <Button Text="Check again" Command="{Binding RefreshCommand}" />
+        </VerticalStackLayout>
+      </Border>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

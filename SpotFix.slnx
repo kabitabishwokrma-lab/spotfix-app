@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/src/SpotFix.Api/SpotFix.Api.csproj" />
+    <Project Path="backend/src/SpotFix.Application/SpotFix.Application.csproj" />
+    <Project Path="backend/src/SpotFix.Infrastructure/SpotFix.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/backend/tests/">
+    <Project Path="backend/tests/SpotFix.UnitTests/SpotFix.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/frontend/">
+    <Project Path="frontend/src/SpotFix.Mobile.Core/SpotFix.Mobile.Core.csproj" />
+    <Project Path="frontend/src/SpotFix.Mobile/SpotFix.Mobile.csproj" />
+  </Folder>
+  <Folder Name="/frontend/tests/">
+    <Project Path="frontend/tests/SpotFix.Mobile.Tests/SpotFix.Mobile.Tests.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/SpotFix.Contracts/SpotFix.Contracts.csproj" />
+  </Folder>
+</Solution>

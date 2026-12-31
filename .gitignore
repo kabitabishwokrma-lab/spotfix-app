@@ -1,0 +1,19 @@
+bin/
+obj/
+.vs/
+.idea/
+.DS_Store
+.env
+*.user
+TestResults/
+artifacts/
+
+# Other local settings, but keep the example
+.env.*
+!.env.example
+
+# App signing keys and certificates
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SpotFix.Mobile.Views"
+       x:Class="SpotFix.Mobile.AppShell"
+       Shell.NavBarIsVisible="False"
+       Shell.TabBarBackgroundColor="{StaticResource Surface}"
+       Shell.TabBarForegroundColor="{StaticResource Primary}"
+       Shell.TabBarTitleColor="{StaticResource Primary}"
+       Shell.TabBarUnselectedColor="{StaticResource Muted}">
+  <TabBar>
+    <ShellContent Title="Home" Icon="tab_home.png" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+    <ShellContent Title="Community" Icon="tab_community.png" Route="community" ContentTemplate="{DataTemplate views:CommunityPage}" />
+    <ShellContent Title="Report" Icon="tab_report.png" Route="report" ContentTemplate="{DataTemplate views:CreateReportPage}" />
+    <ShellContent Title="My reports" Icon="tab_drafts.png" Route="reports" ContentTemplate="{DataTemplate views:MyReportsPage}" />
+    <ShellContent Title="Profile" Icon="tab_profile.png" Route="profile" ContentTemplate="{DataTemplate views:ProfilePage}" />
+  </TabBar>
+</Shell>

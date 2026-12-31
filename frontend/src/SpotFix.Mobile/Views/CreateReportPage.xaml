@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SpotFix.Mobile.Core.ViewModels;assembly=SpotFix.Mobile.Core" x:DataType="vm:CreateReportViewModel"
+             x:Class="SpotFix.Mobile.Views.CreateReportPage"
+             Title="Report">
+  <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="14">
+      <Label Text="Report an issue" Style="{StaticResource Title}" />
+
+      <Label Text="Title" Style="{StaticResource FieldLabel}" />
+      <Border Style="{StaticResource Field}">
+        <Entry Text="{Binding Title}" Placeholder="Broken streetlight on Mill Road" MaxLength="100"
+               AutomationId="ReportTitle" SemanticProperties.Description="Title" />
+      </Border>
+      <Label Text="{Binding TitleError}" TextColor="{StaticResource Danger}"
+             IsVisible="{Binding TitleError, Converter={StaticResource HasText}}" />
+
+      <Label Text="Description" Style="{StaticResource FieldLabel}" />
+      <Border Style="{StaticResource Field}">
+        <Editor Text="{Binding Description}" Placeholder="What is wrong, and how does it affect people?"
+                MaxLength="1000" HeightRequest="110"
+                AutomationId="ReportDescription" SemanticProperties.Description="Description" />
+      </Border>
+
+      <Label Text="Photo" Style="{StaticResource FieldLabel}" />
+      <Border Style="{StaticResource Card}" Padding="0" IsVisible="{Binding HasPhoto}">
+        <Image Source="{Binding Photo, Converter={StaticResource BytesToImage}}" HeightRequest="200" Aspect="AspectFill"
+               SemanticProperties.Description="Photo added to this report" />
+      </Border>
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <Button Text="Take photo" Command="{Binding TakePhotoCommand}" />
+        <Button Grid.Column="1" Text="Choose photo" Command="{Binding ChoosePhotoCommand}" />
+      </Grid>
+      <Button Text="Remove photo" Command="{Binding RemovePhotoCommand}" IsVisible="{Binding HasPhoto}" />
+
+      <Label Text="Location" Style="{StaticResource FieldLabel}" />
+      <Label Text="{Binding LocationText}" Style="{StaticResource Secondary}" />
+      <Button Text="Use my location" Command="{Binding AddLocationCommand}" />
+
+      <Border Style="{StaticResource Field}" Padding="14" BackgroundColor="{StaticResource SuccessPale}"
+              IsVisible="{Binding Message, Converter={StaticResource HasText}}">
+        <Border.Triggers>
+          <DataTrigger TargetType="Border" Binding="{Binding IsError}" Value="True">
+            <Setter Property="BackgroundColor" Value="{StaticResource DangerPale}" />
+          </DataTrigger>
+        </Border.Triggers>
+        <Label Text="{Binding Message}" />
+      </Border>
+      <Button Text="Save draft" Style="{StaticResource PrimaryButton}" Command="{Binding SaveDraftCommand}" />
+      <Label Text="Drafts stay on this phone. Sending reports isn't available yet." Style="{StaticResource Secondary}" />
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

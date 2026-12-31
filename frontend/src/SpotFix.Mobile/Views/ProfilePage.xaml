@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             x:Class="SpotFix.Mobile.Views.ProfilePage"
+             Title="Profile">
+  <VerticalStackLayout Padding="20" Spacing="18">
+    <Label Text="Profile" Style="{StaticResource Title}" />
+    <Border Style="{StaticResource Card}">
+      <VerticalStackLayout Spacing="8">
+        <Label Text="You're not signed in" Style="{StaticResource Heading}" />
+        <Label Text="Accounts aren't available yet. Until then, your drafts are encrypted and kept only on this phone." />
+      </VerticalStackLayout>
+    </Border>
+  </VerticalStackLayout>
+</ContentPage>

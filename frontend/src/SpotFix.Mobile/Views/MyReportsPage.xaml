@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SpotFix.Mobile.Core.ViewModels;assembly=SpotFix.Mobile.Core" x:DataType="vm:MyReportsViewModel"
+             x:Class="SpotFix.Mobile.Views.MyReportsPage"
+             Title="My reports">
+  <Grid Padding="20,20,20,0" RowDefinitions="Auto,*" RowSpacing="16">
+    <Label Text="My reports" Style="{StaticResource Title}" />
+
+    <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"
+                       Color="{StaticResource Primary}" VerticalOptions="Center"
+                       SemanticProperties.Description="Loading drafts" />
+
+    <VerticalStackLayout Grid.Row="1" Spacing="12" VerticalOptions="Center" IsVisible="{Binding IsEmpty}">
+      <Label Text="No drafts yet" Style="{StaticResource Heading}" HorizontalTextAlignment="Center" />
+      <Label Text="Reports you save will appear here." HorizontalTextAlignment="Center" />
+      <Button Text="Report an issue" Style="{StaticResource PrimaryButton}" Clicked="OnReportClicked" />
+    </VerticalStackLayout>
+
+    <VerticalStackLayout Grid.Row="1" Spacing="12" VerticalOptions="Center" IsVisible="{Binding IsError}">
+      <Label Text="Your drafts couldn't be opened" Style="{StaticResource Heading}" HorizontalTextAlignment="Center" />
+      <Label Text="Nothing has been deleted. Please try again." HorizontalTextAlignment="Center" />
+      <Button Text="Try again" Command="{Binding LoadCommand}" />
+    </VerticalStackLayout>
+
+    <CollectionView Grid.Row="1" ItemsSource="{Binding Items}" IsVisible="{Binding IsReady}">
+      <CollectionView.ItemsLayout>
+        <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+      </CollectionView.ItemsLayout>
+      <CollectionView.ItemTemplate>
+        <DataTemplate x:DataType="vm:DraftItem">
+          <Border Style="{StaticResource Card}">
+            <Grid ColumnDefinitions="72,*" ColumnSpacing="14" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+              <Border Grid.RowSpan="2" WidthRequest="72" HeightRequest="72" VerticalOptions="Start"
+                      StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource PrimaryPale}">
+                <Image Source="{Binding Photo, Converter={StaticResource BytesToImage}}" Aspect="AspectFill" />
+              </Border>
+              <Label Grid.Column="1" Text="{Binding Title}" Style="{StaticResource FieldLabel}" />
+              <Label Grid.Column="1" Grid.Row="1" Text="{Binding SavedText}" Style="{StaticResource Secondary}" />
+              <Button Grid.Row="2" Grid.ColumnSpan="2" Text="Delete draft" TextColor="{StaticResource Danger}"
+                      BackgroundColor="{StaticResource Surface}" Margin="0,8,0,0"
+                      CommandParameter="{Binding .}" Clicked="OnDeleteClicked" />
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </CollectionView.ItemTemplate>
+    </CollectionView>
+  </Grid>
+</ContentPage>
