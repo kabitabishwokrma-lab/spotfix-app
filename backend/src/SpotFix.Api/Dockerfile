@@ -9,6 +9,7 @@ RUN dotnet publish backend/src/SpotFix.Api -c Release -o /app
 FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /app .
+RUN mkdir /photos && chown $APP_UID /photos
 USER $APP_UID
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "SpotFix.Api.dll"]

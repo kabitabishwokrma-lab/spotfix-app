@@ -2,9 +2,11 @@
   <Folder Name="/backend/">
     <Project Path="backend/src/SpotFix.Api/SpotFix.Api.csproj" />
     <Project Path="backend/src/SpotFix.Application/SpotFix.Application.csproj" />
+    <Project Path="backend/src/SpotFix.Domain/SpotFix.Domain.csproj" />
     <Project Path="backend/src/SpotFix.Infrastructure/SpotFix.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/backend/tests/">
+    <Project Path="backend/tests/SpotFix.Api.Tests/SpotFix.Api.Tests.csproj" />
     <Project Path="backend/tests/SpotFix.UnitTests/SpotFix.UnitTests.csproj" />
   </Folder>
   <Folder Name="/frontend/">
